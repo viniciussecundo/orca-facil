@@ -119,7 +119,7 @@ export default function BudgetEditor() {
             </Button>
           </Link>
           <div>
-            <h1 className="text-2xl font-bold font-heading">
+            <h1 className="text-xl font-semibold font-heading text-foreground">
               {isNew ? 'Novo Orçamento' : `Editar Orçamento #${params?.id}`}
             </h1>
             <p className="text-muted-foreground text-sm">Preencha os dados abaixo.</p>
@@ -142,9 +142,9 @@ export default function BudgetEditor() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-2 space-y-6">
           {/* Items Section */}
-          <Card>
+          <Card className="shadow-none border">
             <CardHeader className="flex flex-row items-center justify-between pb-2">
-              <CardTitle>Itens do Orçamento</CardTitle>
+              <CardTitle className="text-lg">Itens do Orçamento</CardTitle>
               <DropdownMenuWrapper 
                 services={services} 
                 onSelect={handleAddItem} 
@@ -153,18 +153,18 @@ export default function BudgetEditor() {
             <CardContent>
               <div className="space-y-4">
                 {items.length === 0 && (
-                  <div className="text-center py-8 border-2 border-dashed rounded-lg text-muted-foreground">
+                  <div className="text-center py-8 border-2 border-dashed border-border rounded-lg text-muted-foreground">
                     Nenhum item adicionado. Adicione serviços ou itens manuais.
                   </div>
                 )}
                 {items.map((item, index) => (
-                  <div key={item.id} className="flex gap-4 items-start p-4 border rounded-lg bg-card hover:bg-muted/10 transition-colors animate-in fade-in slide-in-from-bottom-2">
+                  <div key={item.id} className="flex gap-4 items-start p-4 border rounded-lg bg-card hover:bg-secondary/20 transition-colors animate-in fade-in slide-in-from-bottom-2">
                     <div className="flex-1 space-y-2">
                       <div className="flex gap-2">
                         <Input 
                           value={item.name} 
                           onChange={(e) => updateItem(item.id, { name: e.target.value })}
-                          className="font-bold"
+                          className="font-medium"
                           placeholder="Nome do item"
                         />
                       </div>
@@ -199,7 +199,7 @@ export default function BudgetEditor() {
                         />
                       </div>
                     </div>
-                    <div className="w-24 pt-6 text-right font-bold text-sm">
+                    <div className="w-24 pt-6 text-right font-medium text-sm">
                        R$ {(item.quantity * item.unitPrice).toFixed(2)}
                     </div>
                     <div className="pt-6">
@@ -213,9 +213,9 @@ export default function BudgetEditor() {
             </CardContent>
           </Card>
 
-          <Card>
+          <Card className="shadow-none border">
             <CardHeader>
-              <CardTitle>Observações</CardTitle>
+              <CardTitle className="text-lg">Observações</CardTitle>
             </CardHeader>
             <CardContent>
               <Textarea 
@@ -230,9 +230,9 @@ export default function BudgetEditor() {
 
         <div className="space-y-6">
           {/* Settings Section */}
-          <Card>
+          <Card className="shadow-none border">
             <CardHeader>
-              <CardTitle>Detalhes</CardTitle>
+              <CardTitle className="text-lg">Detalhes</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
@@ -248,7 +248,7 @@ export default function BudgetEditor() {
                   </SelectContent>
                 </Select>
                 <div className="text-xs text-muted-foreground text-right">
-                  <Link href="/customers" className="hover:underline">Gerenciar clientes</Link>
+                  <Link href="/customers" className="hover:underline text-primary">Gerenciar clientes</Link>
                 </div>
               </div>
 
@@ -283,7 +283,7 @@ export default function BudgetEditor() {
           </Card>
 
           {/* Totals Section */}
-          <Card className="bg-muted/30">
+          <Card className="bg-secondary/30 shadow-none border">
             <CardContent className="p-6 space-y-4">
               <div className="flex justify-between text-sm">
                 <span className="text-muted-foreground">Subtotal</span>
@@ -295,7 +295,7 @@ export default function BudgetEditor() {
                   <span className="absolute left-2 top-1.5 text-xs text-muted-foreground">R$</span>
                   <Input 
                     type="number" 
-                    className="h-8 pl-6 text-right bg-background" 
+                    className="h-8 pl-6 text-right bg-background border-border" 
                     value={discount}
                     onChange={(e) => setDiscount(Number(e.target.value))}
                   />
@@ -303,7 +303,7 @@ export default function BudgetEditor() {
               </div>
               <Separator />
               <div className="flex justify-between items-end">
-                <span className="font-bold text-lg">Total</span>
+                <span className="font-semibold text-lg">Total</span>
                 <div className="text-right">
                   <span className="block text-2xl font-heading font-bold text-primary">
                     R$ {total.toFixed(2)}

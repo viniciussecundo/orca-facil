@@ -167,7 +167,7 @@ export default function Services() {
                 <div key={service.id} className="group relative rounded-lg border p-4 hover:bg-muted/30 transition-all hover:shadow-sm">
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-bold text-lg">{service.name}</h3>
-                    <div className="font-mono font-medium text-emerald-600">
+                    <div className="font-mono font-medium text-primary">
                       R$ {service.defaultPrice.toFixed(2)}
                     </div>
                   </div>

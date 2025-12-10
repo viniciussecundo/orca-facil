@@ -69,7 +69,7 @@ export default function Customers() {
     <Layout>
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-heading font-bold text-foreground">Clientes</h1>
+          <h1 className="text-2xl font-heading font-semibold text-foreground">Clientes</h1>
           <p className="text-muted-foreground">Gerencie sua base de clientes.</p>
         </div>
         <Dialog open={isDialogOpen} onOpenChange={(open) => {
@@ -144,7 +144,7 @@ export default function Customers() {
         </Dialog>
       </div>
 
-      <Card>
+      <Card className="shadow-none border">
         <CardHeader className="pb-4">
           <div className="relative w-full md:w-96">
             <Search className="absolute left-2 top-2.5 h-4 w-4 text-muted-foreground" />
@@ -166,13 +166,13 @@ export default function Customers() {
             ) : (
               <div className="divide-y">
                 {filteredCustomers.map((customer) => (
-                  <div key={customer.id} className="p-4 flex items-center justify-between hover:bg-muted/30 transition-colors">
+                  <div key={customer.id} className="p-4 flex items-center justify-between hover:bg-secondary/20 transition-colors">
                     <div className="flex items-center gap-4">
-                      <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold">
+                      <div className="h-10 w-10 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-sm">
                         {customer.name.substring(0, 2).toUpperCase()}
                       </div>
                       <div>
-                        <div className="font-medium">{customer.name}</div>
+                        <div className="font-medium text-foreground">{customer.name}</div>
                         <div className="text-sm text-muted-foreground flex gap-3">
                           <span>{customer.email || 'Sem email'}</span>
                           <span>•</span>

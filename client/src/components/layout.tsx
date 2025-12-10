@@ -29,21 +29,21 @@ export function Layout({ children }: LayoutProps) {
   const NavContent = () => (
     <div className="flex flex-col h-full bg-sidebar border-r border-sidebar-border text-sidebar-foreground">
       <div className="p-6">
-        <h1 className="text-xl font-heading font-bold flex items-center gap-2 text-primary">
-          <FileText className="h-6 w-6" />
+        <h1 className="text-xl font-heading font-medium flex items-center gap-2 text-white">
+          <FileText className="h-6 w-6 text-primary" />
           Orçamentos
         </h1>
       </div>
-      <nav className="flex-1 px-4 space-y-2">
+      <nav className="flex-1 px-3 space-y-1">
         {navigation.map((item) => {
           const isActive = location === item.href;
           return (
             <Link key={item.name} href={item.href}>
               <a className={cn(
-                "flex items-center gap-3 px-3 py-2 rounded-md text-sm font-medium transition-colors",
+                "flex items-center gap-3 px-3 py-3 rounded-md text-sm transition-colors",
                 isActive 
-                  ? "bg-sidebar-accent text-sidebar-accent-foreground" 
-                  : "text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground"
+                  ? "bg-sidebar-accent text-white" 
+                  : "text-gray-300 hover:bg-sidebar-accent/50 hover:text-white"
               )}>
                 <item.icon className="h-4 w-4" />
                 {item.name}
@@ -53,7 +53,7 @@ export function Layout({ children }: LayoutProps) {
         })}
       </nav>
       <div className="p-4 border-t border-sidebar-border">
-        <div className="text-xs text-muted-foreground">
+        <div className="text-xs text-gray-400">
           v1.0.0 MVP
         </div>
       </div>
